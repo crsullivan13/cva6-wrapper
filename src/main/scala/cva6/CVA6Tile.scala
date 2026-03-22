@@ -133,6 +133,9 @@ class CVA6Tile private(
   val slaveNode = TLIdentityNode()
   val masterNode = visibilityNode
 
+  override val bwRegNode = None
+  override val accessNode = None
+
   tlOtherMastersNode := tlMasterXbar.node
   masterNode :=* tlOtherMastersNode
   DisableMonitors { implicit p => tlSlaveXbar.node :*= slaveNode }
